@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Foto Estudio</title>
 <meta name="description" content="Editor de fotos tipo Snapseed: ajustes, filtros, textos y exportación, todo en tu equipo.">
 <meta name="theme-color" content="#c2410c">
@@ -934,6 +934,31 @@ body.appSola{margin:0} body.appSola #main{margin:0 auto;max-width:1500px;padding
 @media(max-width:700px){.appBarra small{display:none} body.appSola #main{padding:12px}}
 #toast-container{position:fixed;bottom:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:8px}
 </style>
+<style id="bx-movil">
+/* === BecasApp · capa de optimización para celular y tablet === */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word}
+img,video{max-width:100%}
+img{height:auto}
+pre{max-width:100%;overflow-x:auto}
+button,a,label,summary,[role=button],[onclick]{touch-action:manipulation}
+.bx-tw{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 .5rem}
+.bx-tw>table{margin:0}
+@media (max-width:640px){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea{font-size:16px!important}
+}
+
+@media (pointer:coarse),(max-width:900px){.btn.small{min-height:36px}.appTema{min-height:36px}}
+@media (max-width:980px){
+  .feGrid{grid-template-columns:minmax(0,1fr)!important}
+  .feGrid>*{min-width:0}
+  .feBarra{flex-wrap:wrap}
+  .feLienzo{min-height:260px}
+  #feCanvas{max-width:100%;height:auto}
+}
+@media (max-width:560px){ .feTiles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+</style>
 </head>
 <body class="appSola">
 <header class="appBarra"><span class="appIco">📸</span><div><b>Foto Estudio</b><br><small>Editor de fotos tipo Snapseed: ajustes, filtros, textos y exportación, todo en tu equipo.</small></div><span class="appEsp"></span><button class="appTema" id="appTemaBtn" onclick="appTema()" title="Tema claro / oscuro">🌙</button></header>
@@ -1360,6 +1385,25 @@ function feTxtPanel(){ feTxtMigrar(); const L = FE.p.textos; if(FE.txtSel == nul
 <script>
 appTema(localStorage.getItem("app_tema") || "oscuro");
 Promise.resolve(renderFotoEstudio()).catch(e => { console.error(e); document.getElementById("main").innerHTML = '<div class="alerta">No se pudo iniciar: ' + e.message + '</div>'; });
+</script>
+<script id="bx-movil-js">
+/* === BecasApp · tablas anchas deslizables en pantallas pequeñas === */
+(function(){
+  function envolver(){
+    document.querySelectorAll('table').forEach(function(t){
+      if(t.closest('.bx-tw')||!t.parentElement) return;
+      var p=t.parentElement, cs=getComputedStyle(p);
+      if(/(auto|scroll)/.test(cs.overflowX)) return;
+      if(t.scrollWidth>p.clientWidth+2){var w=document.createElement('div');w.className='bx-tw';p.insertBefore(w,t);w.appendChild(t);}
+    });
+  }
+  var pend=0; function luego(){ if(pend) return; pend=setTimeout(function(){pend=0;envolver();},250); }
+  if(document.readyState!=='loading') luego(); else document.addEventListener('DOMContentLoaded',luego);
+  addEventListener('load',luego); addEventListener('resize',luego);
+  try{ new MutationObserver(luego).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+})();
+
+
 </script>
 </body>
 </html>
